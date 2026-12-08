@@ -1,8 +1,8 @@
-import { createZodDto } from 'nestjs-zod';
+import { createZodDto } from '@immich/nestjs-standard-schema/zod';
+import z from 'zod';
 import { Exif } from 'src/database.js';
 import type { MaybeDehydrated } from 'src/types.js';
 import { asDateTimeString } from 'src/utils/date.js';
-import z from 'zod';
 
 export const ExifResponseSchema = z
   .object({

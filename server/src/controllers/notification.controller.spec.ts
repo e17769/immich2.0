@@ -1,6 +1,6 @@
+import request from 'supertest';
 import { NotificationController } from 'src/controllers/notification.controller.js';
 import { NotificationService } from 'src/services/notification.service.js';
-import request from 'supertest';
 import { errorDto } from 'test/medium/responses.js';
 import { factory } from 'test/small.factory.js';
 import { ControllerContext, controllerSetup, mockBaseService } from 'test/utils.js';
@@ -31,6 +31,20 @@ describe(NotificationController.name, () => {
           { path: ['level'], message: expect.stringContaining('Invalid option: expected one of') },
         ]),
       );
+    });
+  });
+
+  describe('GET /notifications/apprise/tags', () => {
+    it('should be an authenticated route', async () => {
+      await request(ctx.getHttpServer()).get('/notifications/apprise/tags');
+      expect(ctx.authenticate).toHaveBeenCalled();
+    });
+
+    it('should return the tags', async () => {
+      service.getAppriseTags.mockResolvedValue({ enabled: true, tags: ['family'] });
+      const { status, body } = await request(ctx.getHttpServer()).get('/notifications/apprise/tags');
+      expect(status).toBe(200);
+      expect(body).toEqual({ enabled: true, tags: ['family'] });
     });
   });
 

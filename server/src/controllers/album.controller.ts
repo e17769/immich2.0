@@ -4,10 +4,10 @@ import { Endpoint, HistoryBuilder } from 'src/decorators.js';
 import {
   AddUsersDto,
   AlbumResponseDto,
-  AlbumsAddAssetsDto,
-  AlbumsAddAssetsResponseDto,
   AlbumStatisticsResponseDto,
   AlbumUserParamDto,
+  AlbumsAddAssetsDto,
+  AlbumsAddAssetsResponseDto,
   CreateAlbumDto,
   GetAlbumsDto,
   UpdateAlbumDto,
